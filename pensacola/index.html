@@ -77,6 +77,7 @@
     .alt{background:#fff}
     footer{background:var(--teal);color:#d9e4e2;font-size:14px;padding:26px 0}
     footer a{color:#fff}
+    @media(max-width:860px){.vb .heroimg{display:block;height:120px;margin:10px 0 0;object-position:center 55%;border-radius:12px}}
     @media(max-width:860px){.hero .wrap,.steps,.ex,.prices{grid-template-columns:1fr}h1{font-size:33px}.heroimg{display:none}.hero{padding-top:8px}}
   </style>
   <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zhspjfqm3l");clarity("set","offer","occel");</script>
@@ -86,14 +87,26 @@
 
 <div class="hero"><div class="wrap">
   <div>
-    <h1>AI is moving fast. We'll keep up for you.</h1>
-    <p class="lede">You know it could save you time, but who has the hours to figure it out? We set it up, take it off your plate, and stick to what's actually worth it for your business.</p>
-    <ul class="ticks">
+    <h1 id="h-h1">AI is moving fast. We'll keep up for you.</h1>
+    <p class="lede" id="h-lede">You know it could save you time, but who has the hours to figure it out? We set it up, take it off your plate, and stick to what's actually worth it for your business.</p>
+    <ul class="ticks" id="h-ticks">
       <li>Free 30-minute checkup, by phone, email or in person</li>
       <li>Written plan, fixed price per item</li>
       <li>Local to Pensacola. No contracts.</li>
     </ul>
     <img class="heroimg" src="img/hero-meet.jpg" alt="Two people going over a hand-drawn plan at a coffee shop table" width="1200" height="1200" loading="eager">
+    <script>
+    /* Ad-matched first screen: visitors from Meta ad B (utm_content=b-meet-local) see B's message. Everyone else sees the default above. */
+    (function(){try{
+      var v=new URLSearchParams(location.search).get('utm_content');
+      if(v!=='b-meet-local')return;
+      document.documentElement.className+=' vb';
+      document.getElementById('h-h1').textContent='AI help from people you can actually meet.';
+      document.getElementById('h-lede').textContent='Grab a coffee or a quick call with us. We\'ll look at how your week runs, find the 2\u20133 jobs worth handing off, and quote a fixed price for each. We set it up. You run your business.';
+      document.getElementById('h-ticks').innerHTML='<li>Free 30-minute checkup, over coffee, by phone or email</li><li>Written plan, fixed price per item</li><li>Based in Pensacola. No contracts.</li>';
+      if(window.clarity)clarity('set','variant','b-first-screen');
+    }catch(e){}})();
+    </script>
   </div>
 
   <div class="card" id="checkup">
