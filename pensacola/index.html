@@ -96,15 +96,20 @@
     </ul>
     <img class="heroimg" src="img/hero-meet.jpg" alt="Two people going over a hand-drawn plan at a coffee shop table" width="1200" height="1200" loading="eager">
     <script>
-    /* Ad-matched first screen: visitors from Meta ad B (utm_content=b-meet-local) see B's message. Everyone else sees the default above. */
+    /* Ad-matched first screens, keyed by utm_content. Everyone else sees the default hero above. */
     (function(){try{
       var v=new URLSearchParams(location.search).get('utm_content');
-      if(v!=='b-meet-local')return;
+      var T='<li>Free 30-minute checkup, over coffee, by phone or email</li><li>Written plan, fixed price per item</li><li>Based in Pensacola. No contracts.</li>';
+      var M={
+        'b-meet-local':['AI help from people you can actually meet.','Grab a coffee or a quick call with us. We\'ll look at how your week runs, find the 2–3 jobs worth handing off, and quote a fixed price for each. We set it up. You run your business.','b-first-screen'],
+        'b1-business-meet':['AI help for your business, from people you can meet.','Grab a coffee or a quick call with us, and we\'ll find 2–3 jobs in your week worth automating and quote a fixed price for each. No software to learn.','b1-first-screen']
+      };
+      var m=M[v]; if(!m)return;
       document.documentElement.className+=' vb';
-      document.getElementById('h-h1').textContent='AI help from people you can actually meet.';
-      document.getElementById('h-lede').textContent='Grab a coffee or a quick call with us. We\'ll look at how your week runs, find the 2\u20133 jobs worth handing off, and quote a fixed price for each. We set it up. You run your business.';
-      document.getElementById('h-ticks').innerHTML='<li>Free 30-minute checkup, over coffee, by phone or email</li><li>Written plan, fixed price per item</li><li>Based in Pensacola. No contracts.</li>';
-      if(window.clarity)clarity('set','variant','b-first-screen');
+      document.getElementById('h-h1').textContent=m[0];
+      document.getElementById('h-lede').textContent=m[1];
+      document.getElementById('h-ticks').innerHTML=T;
+      if(window.clarity)clarity('set','variant',m[2]);
     }catch(e){}})();
     </script>
   </div>
