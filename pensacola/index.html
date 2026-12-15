@@ -79,11 +79,65 @@
     footer a{color:#fff}
     @media(max-width:860px){.vb .heroimg{display:block;height:120px;margin:10px 0 0;object-position:center 55%;border-radius:12px}}
     @media(max-width:860px){.hero .wrap,.steps,.ex,.prices{grid-template-columns:1fr}h1{font-size:33px}.heroimg{display:none}.hero{padding-top:8px}}
+
+    /* B1 splash (utm_content=b1-business-meet): one screen, one short form */
+    #b1s{display:none;background:var(--teal);color:#fff;padding:14px 0 30px}
+    .b1 #b1s{display:block}.b1 .hero{display:none}
+    #b1s .wrap{max-width:560px}
+    #b1s h1{font-size:30px;margin:2px 0 8px}
+    #b1s .lede{font-size:16.5px;margin-bottom:10px}
+    #b1s .ph{width:100%;height:105px;object-fit:cover;object-position:center 55%;border-radius:12px;display:block;margin:0 0 14px}
+    #b1s .card{padding:18px}
+    #b1s .card h2{font-size:22px}
+    #b1s .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    #b1s .row label{margin-top:10px}
+    #b1s .opt{font-weight:400;color:var(--mut)}
+    #b1s .trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--mut);margin-top:10px}
+    #b1s .trust li:before{content:"✓ ";color:var(--ok);font-weight:700}
+    #b1s .more{display:block;text-align:center;color:var(--sand);font-size:14.5px;margin-top:14px}
+    #b1ok{display:none}
+    @media(min-width:861px){#b1s h1{font-size:40px}#b1s .ph{height:220px}}
   </style>
   <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zhspjfqm3l");clarity("set","offer","occel");</script>
 </head>
 <body>
+<script>try{if(new URLSearchParams(location.search).get("utm_content")==="b1-business-meet")document.documentElement.className+=" b1";}catch(e){}</script>
 <header><div class="wrap"><div><span class="mark">Occel<span>.</span></span></div><div class="by">by Occelatus Labs · Pensacola, FL</div></div></header>
+
+
+<section id="b1s" aria-label="Free AI checkup"><div class="wrap">
+  <h1>AI help for your business, from people you can meet.</h1>
+  <p class="lede">Free 30-minute checkup over coffee or a quick call. We find 2&ndash;3 jobs worth automating, each with a fixed price.</p>
+  <img class="ph" src="img/hero-meet.jpg" alt="Two people going over a plan at a coffee shop table" width="1200" height="1117" loading="eager">
+  <div class="card" id="b1card">
+    <h2>Book your free AI checkup</h2>
+    <p class="sub">Takes 20 seconds. A real person replies within one business day.</p>
+    <form id="b1-form" data-clarity-mask="True" action="https://formsubmit.co/ajax/research@occelatus.io" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New automation inquiry [occel] — occelatus.io/pensacola">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="source" value="occel-pensacola-b1-splash">
+      <div class="row">
+        <div><label for="b1-name">First name</label><input type="text" id="b1-name" name="name" autocomplete="given-name" required></div>
+        <div><label for="b1-biz">Business</label><input type="text" id="b1-biz" name="company" autocomplete="organization" placeholder="Business name" required></div>
+      </div>
+      <label for="b1-email">Email</label>
+      <input type="email" id="b1-email" name="email" autocomplete="email" inputmode="email" placeholder="you@yourbusiness.com" required>
+      <label for="b1-phone">Phone <span class="opt">(optional, if you'd rather we call)</span></label>
+      <input type="tel" id="b1-phone" autocomplete="tel" inputmode="tel" placeholder="850-555-0123">
+      <input type="hidden" name="service" value="occel">
+      <input type="hidden" name="message" id="b1-msg">
+      <button type="submit" class="btn" id="b1-go">Book my free checkup</button>
+      <p id="b1-err" style="display:none;color:var(--bad);font-size:14px;margin-top:10px"></p>
+    </form>
+    <div id="b1ok">
+      <h2>Got it, thank you.</h2>
+      <p class="sub" style="margin-top:8px">A real person will be in touch within one business day to set up your 30 minutes. Check your inbox for a confirmation from Occel.</p>
+    </div>
+    <ul class="trust"><li>Free, 30 minutes</li><li>No card, no obligation</li><li>Fixed price per item</li><li>Based in Pensacola</li></ul>
+  </div>
+  <a class="more" href="#how-it-works">How the checkup works &darr;</a>
+</div></section>
 
 <div class="hero"><div class="wrap">
   <div>
@@ -167,7 +221,7 @@
   </div>
 </div></div>
 
-<section><div class="wrap">
+<section id="how-it-works"><div class="wrap">
   <h2>How the free checkup works</h2>
   <p class="intro">Most owners we talk to know AI could help. They just haven't had the time to work out where. That's what the checkup is for: we look at how your week actually runs and point out what's worth handing off.</p>
   <div class="steps">
@@ -273,6 +327,39 @@
       btn.disabled = false; btn.textContent = 'Book my free checkup';
       $('err').textContent = 'Something went wrong. Please email research@occelatus.io and we will set up your checkup.';
       $('err').style.display = 'block';
+    }
+  });
+})();
+</script>
+<script>
+/* B1 splash form: single step. Email required (intake needs it); phone optional. */
+(function(){
+  if (document.documentElement.className.indexOf('b1') < 0) return;
+  if (window.clarity) clarity('set','variant','b1-splash');
+  var $ = function(id){ return document.getElementById(id); };
+  var f = $('b1-form'), go = $('b1-go');
+  var ev = function(n, p){ if (typeof gtag !== 'undefined') gtag('event', n, p || {}); if (window.clarity) clarity('event', n); };
+  var started = false;
+  f.addEventListener('input', function(){ if (!started){ started = true; ev('form_start', {offer:'occel', variant:'b1-splash'}); } });
+  function bad(el){ el.focus(); el.style.borderColor = 'var(--bad)'; return false; }
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var nm = $('b1-name'), bz = $('b1-biz'), em = $('b1-email'), ph = $('b1-phone');
+    [nm,bz,em].forEach(function(x){ x.style.borderColor=''; });
+    if (nm.value.trim().length < 1) return bad(nm);
+    if (bz.value.trim().length < 2) return bad(bz);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) return bad(em);
+    go.disabled = true; go.textContent = 'Sending...'; $('b1-err').style.display = 'none';
+    var p = ph.value.trim();
+    $('b1-msg').value = '[Occel] Business: ' + bz.value.trim() + ' || Busy with: (not given) || Prefers: ' + (p ? 'phone call' : 'email only') + (p ? ' || Phone: ' + p : '') + ' || Via: B1 splash';
+    try {
+      await occSubmit(f);
+      f.style.display = 'none'; $('b1ok').style.display = 'block';
+      ev('generate_lead', { offer: 'occel', variant: 'b1-splash' }); ev('conversion_occel');
+    } catch (ex) {
+      go.disabled = false; go.textContent = 'Book my free checkup';
+      $('b1-err').textContent = 'Something went wrong. Please email research@occelatus.io and we will set up your checkup.';
+      $('b1-err').style.display = 'block';
     }
   });
 })();
